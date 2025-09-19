@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de Prata Coloidal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Calculadora de Prata Coloidal</h1>
+    <p class="subtitle">Baseado em dosagem de referência a 24 PPM. Ajuste o PPM para manter a mesma massa de prata.</p>
+  </header>
+
+  <main class="container">
+    <section class="inputs">
+      <div class="field">
+        <label for="weight">Peso do paciente (kg)</label>
+        <input id="weight" type="number" min="1" step="0.1" value="90" />
+      </div>
+
+      <div class="field">
+        <label for="ppm">Concentração (PPM)</label>
+        <input id="ppm" type="number" min="1" step="1" value="24" />
+      </div>
+
+      <details class="advanced">
+        <summary>Opções avançadas</summary>
+        <div class="field compact">
+          <label for="dropsPerMl">Gotas por ml</label>
+          <input id="dropsPerMl" type="number" min="1" step="0.1" value="20" />
+        </div>
+        <div class="note">Padrão: 20 gotas/ml. Ajuste se usar um conta-gotas diferente.</div>
+      </details>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <header>
+          <h2>Preventivo (até 70 anos)</h2>
+          <span class="tag">Curva leve</span>
+        </header>
+        <div class="result">
+          <div class="result-line">
+            <span class="label">ml por dia</span>
+            <span class="value"><span id="prev-ml">5</span> ml</span>
+          </div>
+          <div class="result-line">
+            <span class="label">Gotas por dia</span>
+            <span class="value"><span id="prev-drops">99</span> gotas</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="copy" data-target="prev">Copiar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <header>
+          <h2>Curto prazo (Tratamentos)</h2>
+          <span class="tag strong">Intensivo</span>
+        </header>
+        <div class="result">
+          <div class="result-line">
+            <span class="label">ml por dia</span>
+            <span class="value"><span id="treat-ml">50</span> ml</span>
+          </div>
+          <div class="result-line">
+            <span class="label">Gotas por dia</span>
+            <span class="value"><span id="treat-drops">992</span> gotas</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="copy" data-target="treat">Copiar</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="footnotes">
+      <p class="small">
+        Notas:
+        1) Fórmula calibrada para 90 kg a 24 PPM = 5 ml (≈99 gotas) preventivo e 50 ml (≈992 gotas) tratamento.
+        2) ml ajusta proporcionalmente à variação de PPM para manter a mesma massa de prata.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <button id="printBtn" class="print">Imprimir/Salvar PDF</button>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
